@@ -519,13 +519,13 @@ figure.rvx.in img{clip-path:inset(0 0 0 0)}
 /* ================= CINEMATIC LAYER ================= */
 /* intro title sequence */
 .intro{position:fixed;inset:0;z-index:90;background:#08172b;display:grid;place-items:center;overflow:hidden;
-  transition:transform .85s cubic-bezier(.76,0,.24,1)}
+  transition:transform .58s cubic-bezier(.76,0,.24,1)}
 .intro.done{transform:translateY(-101%)}
 .intro .iarch{width:min(64vw,300px);height:auto;overflow:visible}
 .intro .iarch path{fill:none;stroke:rgba(197,165,104,.9);stroke-width:1.6;
-  stroke-dasharray:var(--len,420);stroke-dashoffset:var(--len,420);animation:draw 1s cubic-bezier(.6,0,.2,1) .05s forwards}
+  stroke-dasharray:var(--len,420);stroke-dashoffset:var(--len,420);animation:draw .58s cubic-bezier(.6,0,.2,1) .02s forwards}
 .intro .idot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:26px;
-  box-shadow:0 0 24px 6px rgba(197,165,104,.35);animation:fadeDot .6s ease .5s both}
+  box-shadow:0 0 24px 6px rgba(197,165,104,.35);animation:fadeDot .34s ease .24s both}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fadeDot{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 
@@ -741,6 +741,32 @@ figure:not(.plate) img,.gal button img,.stop img{filter:saturate(.92) contrast(1
   .rv,.rvx{will-change:auto!important}
   figure.rv img,.gal.rv button img{transition-duration:.45s!important}
 }
+
+
+/* ================= layer9: text is never dim, contrast fixed ================= */
+/* 1. nothing may sit at partial opacity */
+.rv,.rvx,.h2m,h2.rv,h3.rv,.k,.mo,.chip,.choice,.team,.stop,.num,.statement,.story-text,.plate,.lead,.lead2,.explain,.sub,.note,.big,.hours,
+figure.rv img,.gal.rv button img,figure:not(.plate) img,.gal button img,.story-text .lead{
+  opacity:1!important;visibility:visible!important}
+/* 2. reveals are transform-only, and nothing at all on phones */
+.rv,.rvx,h2.rv,h3.rv,.h2m{transform:none!important;transition:none!important}
+figure.rv img,.gal.rv button img{transform:none!important;transition:none!important;clip-path:none!important}
+@media (max-width:899px){
+  .rv,.rvx,h2.rv,h3.rv,.h2m,figure.rv img,.gal.rv button img{transform:none!important;transition:none!important;animation:none!important;clip-path:none!important}
+  .stop,.team,.chip,.choice{transition:transform .18s ease!important}
+}
+/* 3. text that was navy on a dark card */
+.team{color:#f8f3e7!important;border-color:rgba(197,165,104,.38)!important;
+  background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 62%)!important}
+.chip{color:#fbf6ea!important;background:rgba(255,255,255,.13)!important;border-color:rgba(197,165,104,.55)!important}
+.chip:hover,.chip:active,.chip.on{color:#0a1626!important;background:var(--gold)!important;border-color:var(--gold)!important}
+.statement .big,.comm .statement .big{color:#f8f3e7!important}
+.story-text .lead::first-letter{color:var(--gold-2)!important}
+.statement p,.story-text .lead,.teams-label,.places-label{color:rgba(248,243,231,.9)!important}
+/* 4. photos not washed out */
+figure:not(.plate)::before,.hero-bg::before{opacity:.3!important}
+figure:not(.plate)::after,.hero-bg::after{opacity:.5!important}
+.gal button::before{opacity:.35!important}
 
 </style>
 </head>
@@ -1248,8 +1274,8 @@ figure:not(.plate) img,.gal button img,.stop img{filter:saturate(.92) contrast(1
     try{var L=pa.getTotalLength();pa.style.setProperty('--len',L.toFixed(1));pa.style.strokeDasharray=L;pa.style.strokeDashoffset=L;}catch(e){}
   });
   var done=false;
-  function finish(){if(done)return;done=true;intro.classList.add('done');setTimeout(function(){intro.remove()},1400);}
-  if(reduce){finish();}else{setTimeout(finish,1150);window.addEventListener('scroll',function(){if(window.scrollY>40)finish()},{passive:true,once:true});}
+  function finish(){if(done)return;done=true;intro.classList.add('done');setTimeout(function(){intro.remove()},520);}
+  if(reduce){finish();}else{setTimeout(finish,380);window.addEventListener('scroll',function(){if(window.scrollY>40)finish()},{passive:true,once:true});}
   }
   window.__playIntro=playIntro;
   /* measure arch stroke lengths */
