@@ -770,6 +770,21 @@ figure:not(.plate)::before,.hero-bg::before{opacity:.3!important}
 figure:not(.plate)::after,.hero-bg::after{opacity:.5!important}
 .gal button::before{opacity:.35!important}
 
+
+/* ================= layer11: phone compositing costs ================= */
+@media (max-width:899px){
+  /* blend modes force per-frame compositing on Android GPUs */
+  *{mix-blend-mode:normal!important;isolation:auto!important}
+  /* gradient-clipped text repaints the whole headline on scroll */
+  .h1-c,h1 .h1-c,h2 .acc,.acc{
+    background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
+    -webkit-text-fill-color:currentColor!important;color:var(--gold-2)!important}
+  .h1-c{color:var(--gold-2)!important}
+  /* big soft shadows on scrolling cards are expensive to rasterise */
+  .story-text,.statement,.stop,.choice,.team,.plate{box-shadow:none!important}
+  img{image-rendering:auto}
+}
+
 </style>
 </head>
 <body>
