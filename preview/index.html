@@ -584,6 +584,69 @@ figure:not(.plate):active img,.gal button:active img{transform:scale(1.045)}
   .impact{min-height:auto}.impact .pin{position:static;min-height:0}
 }
 
+
+/* ================= CONTINUOUS FIELD · TWO-TONE TYPE · CARD SYSTEM ================= */
+:root{
+  --paper:#0a1626;--ink:#f4efe4;--muted:#a6b6c9;--line:#1c3050;
+  --field1:#123253;--field2:#08111f;
+}
+html{background:#08111f}
+body{background:
+  radial-gradient(120% 70% at 78% -6%,rgba(29,58,98,.85),rgba(8,17,31,0) 60%),
+  radial-gradient(90% 60% at 12% 22%,rgba(197,165,104,.13),rgba(8,17,31,0) 62%),
+  linear-gradient(180deg,#0b1a2e 0%,#081525 46%,#060e1a 100%);
+  background-attachment:fixed;color:var(--ink)}
+/* one atmosphere: sections go transparent over the field */
+.story,.pic,.learn,.album,.comm{background:transparent}
+.belief,.impact,.tl,.close{background:transparent}
+.story::before,.pic::before,.album::before{opacity:.5}
+section{padding-top:clamp(34px,7vw,64px);padding-bottom:clamp(34px,7vw,64px)}
+.album{padding-top:clamp(34px,7vw,64px)}
+.learn{padding-bottom:clamp(34px,7vw,64px)}
+/* muted text on the dark field */
+.sub,.learn p,.pic .body p,.album .sub,.story .sub,.comm .lead,.statement p,.stop p,.stop .t{color:rgba(244,239,228,.76)}
+.lead{color:rgba(244,239,228,.80)}
+.places-label,.teams-label{color:rgba(226,200,148,.72)}
+.explain{color:rgba(244,239,228,.80)}
+.statement{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%)}
+.story-text{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 62%);
+  border:1px solid rgba(197,165,104,.22);backdrop-filter:blur(6px)}
+.chip{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(197,165,104,.42)}
+.chip:hover,.chip:active,.chip.on{background:var(--gold);color:#0a1626;border-color:var(--gold)}
+.team{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%)}
+.num{border-color:rgba(197,165,104,.16)}
+.gal button{background:rgba(255,255,255,.05)}
+h2{color:var(--ink)}
+.learn .half{border-color:rgba(197,165,104,.28)}
+
+/* two-tone headline: last words in the accent */
+.acc{color:var(--gold-2)}
+h2 .acc{color:var(--gold)}
+h1 .h1-c{color:var(--gold-2)}
+
+/* vignette to seat everything */
+main::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(120% 90% at 50% 40%,rgba(8,17,31,0) 45%,rgba(4,9,16,.55) 100%)}
+
+/* card system: rounded gradient surfaces */
+.story-text,.statement,.stop,.choice,.team{border-radius:16px}
+.stop{border-radius:16px}
+.plate{border-radius:14px}
+.gal button{border-radius:14px}
+
+/* bigger, tighter headlines */
+h2{font-size:clamp(30px,8.4vw,50px);line-height:1.26;letter-spacing:-.01em}
+.story h2,.album h2,.pic h2{max-width:20ch}
+.hero-foot,.shead{margin-top:0}
+/* reveal safety net + card legibility */
+.story-text{background:linear-gradient(160deg,rgba(19,42,70,.94),rgba(9,20,35,.90));
+  border:1px solid rgba(197,165,104,.30);box-shadow:0 40px 80px -60px #000}
+.story-text .lead,.statement p{color:rgba(246,241,230,.92)}
+.statement{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 60%);
+  border:1px solid rgba(197,165,104,.22)}
+.stop{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 60%)}
+
+
 </style>
 </head>
 <body>
@@ -1150,6 +1213,40 @@ figure:not(.plate):active img,.gal button:active img{transform:scale(1.045)}
   });
 })();
 
+</script>
+<script>
+(function(){
+  /* two-tone headlines without touching the words: wrap the last words of each h2 */
+  var h2s=[].slice.call(document.querySelectorAll('h2'));
+  h2s.forEach(function(h){
+    if(h.dataset.split)return;
+    var t=h.textContent.trim();
+    if(t.split(/\s+/).length<3)return;
+    var words=t.split(/(\s+)/);
+    var idx=[];
+    for(var i=words.length-1;i>=0&&idx.length<3;i--){
+      if(words[i].trim())idx.push(i);
+    }
+    if(!idx.length)return;
+    var first=Math.min.apply(null,idx);
+    h.textContent='';
+    h.appendChild(document.createTextNode(words.slice(0,first).join('')));
+    var s=document.createElement('span');s.className='acc';
+    s.textContent=words.slice(first).join('');
+    h.appendChild(s);
+    h.dataset.split='1';
+  });
+})();
+
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  },{rootMargin:'-6% 0px -6% 0px',threshold:0});
+  [].slice.call(document.querySelectorAll('.rv,.h2m,.rvx')).forEach(function(e){io.observe(e)});
+})();
 </script>
 </body>
 </html>
