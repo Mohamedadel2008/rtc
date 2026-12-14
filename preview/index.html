@@ -519,13 +519,13 @@ figure.rvx.in img{clip-path:inset(0 0 0 0)}
 /* ================= CINEMATIC LAYER ================= */
 /* intro title sequence */
 .intro{position:fixed;inset:0;z-index:90;background:#08172b;display:grid;place-items:center;overflow:hidden;
-  transition:transform 1.15s cubic-bezier(.76,0,.24,1)}
+  transition:transform .85s cubic-bezier(.76,0,.24,1)}
 .intro.done{transform:translateY(-101%)}
 .intro .iarch{width:min(64vw,300px);height:auto;overflow:visible}
-.intro .iarch path{fill:none;stroke:rgba(197,165,104,.9);stroke-width:1;
-  stroke-dasharray:var(--len,420);stroke-dashoffset:var(--len,420);animation:draw 1.5s cubic-bezier(.6,0,.2,1) .15s forwards}
+.intro .iarch path{fill:none;stroke:rgba(197,165,104,.9);stroke-width:1.6;
+  stroke-dasharray:var(--len,420);stroke-dashoffset:var(--len,420);animation:draw 1s cubic-bezier(.6,0,.2,1) .05s forwards}
 .intro .idot{width:5px;height:5px;border-radius:50%;background:var(--gold);margin-top:26px;
-  box-shadow:0 0 24px 6px rgba(197,165,104,.35);animation:fadeDot .9s ease .9s both}
+  box-shadow:0 0 24px 6px rgba(197,165,104,.35);animation:fadeDot .6s ease .5s both}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fadeDot{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 
@@ -1080,14 +1080,20 @@ figure:not(.plate):active img,.gal button:active img{transform:scale(1.045)}
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   /* ---- intro sequence ---- */
+  function playIntro(){
   var intro=document.createElement('div');intro.className='intro';intro.setAttribute('aria-hidden','true');
   intro.innerHTML='<div style="display:flex;flex-direction:column;align-items:center">'+
     '<svg class="iarch" viewBox="0 0 100 120"><path d="M2,118 L2,44 C2,24 23,8 50,2 C77,8 98,24 98,44 L98,118"/></svg>'+
     '<span class="idot"></span></div>';
   document.body.appendChild(intro);
+  Array.prototype.forEach.call(intro.querySelectorAll('path'),function(pa){
+    try{var L=pa.getTotalLength();pa.style.setProperty('--len',L.toFixed(1));pa.style.strokeDasharray=L;pa.style.strokeDashoffset=L;}catch(e){}
+  });
   var done=false;
   function finish(){if(done)return;done=true;intro.classList.add('done');setTimeout(function(){intro.remove()},1400);}
-  if(reduce){finish();}else{setTimeout(finish,1750);window.addEventListener('scroll',function(){if(window.scrollY>40)finish()},{passive:true,once:true});}
+  if(reduce){finish();}else{setTimeout(finish,1150);window.addEventListener('scroll',function(){if(window.scrollY>40)finish()},{passive:true,once:true});}
+  }
+  window.__playIntro=playIntro;
   /* measure arch stroke lengths */
   Array.prototype.forEach.call(document.querySelectorAll('.intro .iarch path,.hero-frame svg path'),function(p){
     try{var l=p.getTotalLength();p.style.setProperty('--len',l.toFixed(1));p.style.strokeDasharray=l;p.style.strokeDashoffset=l;}catch(e){}
